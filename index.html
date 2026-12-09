@@ -206,41 +206,52 @@ label {
 }
 
 .total {
-    font-size:1.4em;
-    font-weight:bold;
-    margin-bottom:5px;
-    color:var(--total-color);
+    margin-bottom:20px;
+    color:#fff;
     text-align:center;
-    background:var(--total-bg);
-    padding:12px;
-    border-radius:8px;
-    border:1px solid var(--total-border);
+    background:#203e65;
+    padding:20px 16px 16px;
+    border-radius:9px;
+    border:1px solid #31547d;
     transition:background 0.3s,color 0.3s;
 }
 
-.stats {
+.total-heading {
+    font-size:1.65em;
+    font-weight:800;
+    line-height:1.25;
+    margin-bottom:22px;
+}
+
+.total-separator {
+    font-size:0.72em;
+    margin:0 7px;
+}
+
+.total .stats {
     font-size:0.9em;
-    color:var(--stats-color);
+    color:#e1eaf5;
     text-align:center;
-    margin-bottom:12px;
+    margin:12px 0 0;
+    font-weight:600;
 }
 
-.progress-container {
+.total .progress-container {
     width:100%;
-    background-color:var(--progress-bg);
-    border-radius:8px;
-    height:10px;
-    margin-bottom:5px;
+    background-color:rgba(255,255,255,0.22);
+    border-radius:10px;
+    height:9px;
+    margin:0;
     overflow:hidden;
-    border:1px solid var(--section-border);
+    border:1px solid rgba(255,255,255,0.35);
 }
 
-.progress-bar {
+.total .progress-bar {
     height:100%;
     width:0%;
-    background-color:var(--progress-fill);
+    background-color:#fff;
     transition:width 0.4s ease;
-    border-radius:6px;
+    border-radius:10px;
 }
 
 .progress-text {
@@ -341,17 +352,19 @@ label {
         value="25" min="0" oninput="updatePrice()">
     </div>
 
-    
+    <div class="total">
+        <div class="total-heading">
+            Suma: <span id="total-amount">0</span> zł
+            <span class="total-separator">z</span>
+            <span id="total-possible">0</span> zł
+        </div>
 
-    <div class="stats" id="total-stats">
-        Zaznaczono osób: 0 z 23
+        <div class="progress-container">
+            <div id="progress-bar" class="progress-bar"></div>
+        </div>
+
+        <div class="stats" id="total-stats">osób: 0 z 23</div>
     </div>
-
-    <div class="progress-container">
-        <div id="progress-bar" class="progress-bar"></div>
-    </div>
-
-    <div class="progress-text" id="progress-text">Postęp: 0%</div>
 
     <h3 id="current-event-title"
     style="text-align:center;color:var(--event-title-color);margin-top:25px;"></h3>
@@ -764,8 +777,11 @@ function calculateTotal() {
     document.getElementById('total-amount').innerText =
         format(currentAmount);
 
+    document.getElementById('total-possible').innerText =
+        format(totalPossibleAmount);
+
     document.getElementById('total-stats').innerText =
-        `Zaznaczono osób: ${checkedCount} z ${activeCount}`;
+        `osób: ${checkedCount} z ${activeCount}`;
 
     const percentage = totalPossibleAmount > 0
         ? Math.min(100,Math.round(
@@ -776,8 +792,6 @@ function calculateTotal() {
     document.getElementById('progress-bar').style.width =
         percentage + '%';
 
-    document.getElementById('progress-text').innerText =
-        `Postęp zbiórki: ${percentage}% (${format(currentAmount)} zł / ${format(totalPossibleAmount)} zł)`;
 }
 
 /* WYŚWIETLANIE LISTY */
